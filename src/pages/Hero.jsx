@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { getPortfolioData, updatePortfolioSection } from '../utils/dataManager';
 import EditableContent from '../components/EditableContent';
 
@@ -16,7 +17,8 @@ const Hero = () => {
     const updateHeroData = async (field, value) => {
         const updatedHero = { ...heroData, [field]: value };
         setHeroData(updatedHero);
-        await updatePortfolioSection('hero', updatedHero);
+        const saved = await updatePortfolioSection('hero', updatedHero);
+        if (!saved) toast.error('Could not save to the database. Your change is stored in this browser only.');
     };
 
     // --- Editable Skills for Hero Section ---
@@ -123,7 +125,7 @@ const Hero = () => {
 
                 <div className="mt-8">
                     <a href="#contact" className="bg-violet-500 hover:bg-violet-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
-                        Get In Touch
+                        {heroData.ctaLabel || 'Get In Touch'}
                     </a>
                 </div>
             </div>
